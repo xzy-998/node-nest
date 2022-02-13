@@ -23,7 +23,10 @@ const routes = [
   userssionRouter
 ]
 const router = new VueRouter({
-  // mode: 'hash',
+  // 此处注释开发模式下别解开注释
+  // mode: 'history',
+  // base: '/hr/', // 配置项目的基础地址
+  scrollBehavior: () => ({ y: 0 }), // 管理滚动行为 如果出现滚动 切换就让 让页面回到顶部
   routes:[...routes,...routerList]
 })
 // 处理路由重定向后导航重复问题
