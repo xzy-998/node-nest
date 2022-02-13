@@ -17,6 +17,7 @@ const routes = [
     meta: { title: '信息总览', icon: 'el-icon-s-promotion' }
   }]}, 
 ]
+
  // 由于路由少显得这里这样写呆呆的
  const routerList = [
   userssionRouter
@@ -25,6 +26,11 @@ const router = new VueRouter({
   // mode: 'hash',
   routes:[...routes,...routerList]
 })
+// 处理路由重定向后导航重复问题
+const originalPush = VueRouter.prototype.push
+VueRouter.prototype.push = function push (location) {
+  return originalPush.call(this, location).catch(err => err)
+}
 // 控制权限
 router.beforeEach((to, from, next) => {
   if (to.path === '/login') return next()

@@ -68,7 +68,7 @@
 import { getItem, setItem, removeItem } from "../utils/token";
 export default {
   // 组件名称
-  name: "wes",
+  name: "",
   // 组件参数 接收来自父组件的数据
   props: {
     path: {},
@@ -127,7 +127,10 @@ export default {
     },
     // 项目地址跳转
     project(){
-      window.location.href = "http://www.baidu.com"
+      const aTag = document.createElement('a')
+      aTag.href = "https://gitee.com/kuxiao-smile/node-nest"
+      aTag.target = '_blank'
+      aTag.click()
     },
     // 全屏/退出全屏
     aray(){
