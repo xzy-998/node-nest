@@ -5,7 +5,10 @@ import store from './store'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import '@/assets/all.css'
+
+// js文件配置版rem适配解决方案
 // import '@/utils/flexible'
+
 // 加载 Vant 核心组件库
 import Vant from 'vant'
 
