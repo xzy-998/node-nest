@@ -1,7 +1,7 @@
 // /**
 //  * PostCSS 配置文件
-//  */px自动转换rem文件
-//  */
+//  * px自动转换rem文件
+//  */ 
 
 //  module.exports = {
 //     // 配置要使用的 PostCSS 插件
