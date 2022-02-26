@@ -12,3 +12,11 @@ export const dateFormat = (originVal) =>{
 
   return `${y}-${m}-${d} ${hh}:${mm}:${ss}`
 }
+
+// 打开一个新网页
+export const openWindow = (url) => {
+  const aTag = document.createElement('a')
+  aTag.href = url
+  aTag.target = '_blank'
+  aTag.click()
+}
