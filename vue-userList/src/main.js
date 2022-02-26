@@ -5,6 +5,7 @@ import store from './store'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import '@/assets/all.css'
+// import '@/utils/flexible'
 // 加载 Vant 核心组件库
 import Vant from 'vant'
 
