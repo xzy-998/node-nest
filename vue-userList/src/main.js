@@ -6,6 +6,9 @@ import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import '@/assets/all.css'
 
+// 用于设置 rem 基准值
+import 'amfe-flexible'
+
 // js文件配置版rem适配解决方案
 // import '@/utils/flexible'
 
