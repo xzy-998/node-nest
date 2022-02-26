@@ -33,6 +33,10 @@
 //             //          它会把被处理的 CSS 文件相关的信息通过参数传递给该函数
 //             // file ： vant-button.css
 //             // file :  login.vue
+//             // mediaQuery: false, //媒体查询( @media screen 之类的)中不生效
+//             // minPixelValue: 12, //px小于12的不会被转换
+//             // unitPrecision: 5, //保留rem小数点多少位
+//             // selectorBlackList: [''],  //则是一个对css选择器进行过滤的数组，比如你设置为['fs']，那例如fs-xl类名，里面有关px的样式将不被转换，这里也支持正则写法。
 //             rootValue({ file }) {
 //                 return file.indexOf('vant') !== -1 ? 37.5 : 75
 //             },
