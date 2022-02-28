@@ -54,7 +54,11 @@ async users(@Body() body:userCatDto,){
     lastTime: Date.now()
   }
   // 优先查询用户名是否重复
-  const repeat = await this.studentsModel.find({username:body.username})  
+  // "user.name =name"，{name:"Timber"}
+  
+  // 不直接使用传递的数据，让查询语句的查询目标为变量值，防止语句攻击
+  const username = body.username
+  const repeat = await this.studentsModel.find({username:username})  
   if (repeat.length) return {message:'用户名已存在',status:'201'}
   // 对注册数据进行写入
   const result = await this.studentsModel.create(user)
