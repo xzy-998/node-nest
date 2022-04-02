@@ -1,7 +1,7 @@
 <template>
   <div class="box" v-loading='loading'>
     <div class="logbox">
-      <div class="top-tx">后台项目</div>
+      <div class="top-tx">自娱自乐后台</div>
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" class="demo-ruleForm" label-width="80px">
         <el-form-item label="账号" prop="username">
           <el-input type="text" v-model="ruleForm.username"> </el-input>
