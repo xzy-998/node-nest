@@ -100,17 +100,19 @@ module.exports = {
     https: false,
     hotOnly: false,
     // http 代理配置
-    before: (app) => { }
-    /* proxy: {
-      '/labintroduce': {
-        target: 'http://172.30.12.160/labintroduce/',
-        ws: false,
-        changeOrigin: true,
-        pathRewrite: {
-          '^/labintroduce': ''
-        }
+    before: (app) => { },
+     proxy: {
+      '/api': {
+        target: 'http://localhost:8089', // 要代理的目标地址
+        changeOrigin: true, // 是否跨域
+        // localhost:8888/api/user => 触发代理 =>
+        //  http://www.baidu.com/user  想要这种
+        //  http://www.baidu.com/api/user  下面是目前的
+        // pathRewrite: {
+          '^/api': '' // 相当于将跨域代理之后的地址进行再次替换 就可以将 /api去掉
+        // }
       }
-    } */
+    } 
   },
   // 第三方插件配置
   pluginOptions: {
