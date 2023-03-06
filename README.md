@@ -9,22 +9,16 @@
 
 #### 安装教程
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  想启动node 服务，请移步nets-moogodb里的说明文档   因为牵涉到安装moogodb数据库跟nest.js脚手架
 
 #### 使用说明
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  nets-moogodb 为node服务
+2.  vue-userList 为web服务
+3.  nets-moogodb 启动命令 npm run start:dev
+    vue-userList 启动命令 npm run serve
 
 #### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
 
 
 
