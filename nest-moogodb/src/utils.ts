@@ -14,3 +14,5 @@ export const emails=(value: string)=> {
 export const md5Str=(value: string)=> {
   return utils.md5(value)
 }
+
+
