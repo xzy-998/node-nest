@@ -29,12 +29,9 @@ export class UnifyResponseInterceptor implements NestInterceptor {
           responseData: data,
           req: getReqMainInfo(req),
         });
-        console.log(req);
         
         return {
-          code: 200,
           data,
-          message: '操作成功',
         };
       }),
     );
