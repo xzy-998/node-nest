@@ -30,9 +30,7 @@ export class UnifyResponseInterceptor implements NestInterceptor {
           req: getReqMainInfo(req),
         });
         
-        return {
-          data,
-        };
+        return  data
       }),
     );
   }
