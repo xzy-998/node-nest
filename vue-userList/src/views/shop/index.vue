@@ -20,19 +20,19 @@
       <el-table-column prop="anyname" label="操作人" > </el-table-column>
       <el-table-column prop="startTime" label="创建时间" > 
         <template v-slot="scoped">
-          <span>{{dateFormat(scoped.row.startTime)}}</span>
+          <!-- <span>{{dateFormat(scoped.row.startTime)}}</span> -->
         </template>
       </el-table-column>
       <el-table-column prop="lastTime" label="修改时间" >
         <template v-slot="scoped">
-          <span>{{dateFormat(scoped.row.lastTime)}}</span>
+          <!-- <span>{{dateFormat(scoped.row.lastTime)}}</span> -->
         </template>
       </el-table-column>
       <el-table-column prop="date" label="操作" >
       <template v-slot="scoped">
           <div class="tab-btn">
             <el-button type="primary" size="mini" @click="addUpdate(scoped.row)">修改</el-button>
-          <el-button type="danger" size="mini" @click="addRemove(scoped.row)">删除</el-button>
+          <!-- <el-button type="danger" size="mini" @click="addRemove(scoped.row)">删除</el-button> -->
           </div>
         </template>
       </el-table-column>
@@ -72,7 +72,7 @@ export default {
      loading:false,
      dialogVisible:false,
      dateFormat,
-     tableData:[],
+     tableData:[{username:"测试数据",id:"01"}],
      total:null,
      id:'',
      shopuser:null,
@@ -93,16 +93,17 @@ export default {
   
   methods: {
    async queryList(){
-      try {
-        this.loading = true
-        const {data} = await shopList(this.page)
-        if (data.status == '200'){
-            this.tableData = data.data
-            this.total = data.total
-          }
-          this.loading = false
-      } catch (error) {
-      }
+      // try {
+      //   this.loading = true
+      //   const {data} = await shopList(this.page)
+      //   if (data.status == '200'){
+      //       this.tableData = data.data
+      //       this.total = data.total
+      //     }
+          
+      // } catch (error) {
+      // }
+      this.loading = false
     },
         // 每页条数
     handleSizeChange(newsize) {
@@ -121,22 +122,9 @@ export default {
       }
     },
 
-    // 详情/新增
+    // 修改/新增
    async addUpdate(row){
-      if (row) {
-       this.id = row._id;
-       try {
-       this.loading = true
-       const {data} = await shopDate(this.id)
-       if (data.status=='200') {
-         this.shopuser = data.data
-       }
-       } catch (error) {
-         
-       }
-      }
-      this.dialogVisible=true
-      this.loading = false
+      this.$router.push({ path: "/shopList/shopDetails", query: { id: row.id } });
     },
     refreshPage(){
       this.queryList()

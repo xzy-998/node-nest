@@ -4,13 +4,19 @@
       <el-header class="head">
         <div class="folt">
           <div class="docmes">
-            <el-tooltip class="item" effect="dark" content="全屏" placement="top-start">
-            <i class="el-icon-rank" aria-hidden="true " @click="aray"></i>
+            <el-tooltip
+              class="item"
+              effect="dark"
+              content="全屏"
+              placement="top-start"
+            >
+              <i class="el-icon-rank" aria-hidden="true " @click="aray"></i>
             </el-tooltip>
-            
           </div>
           <div class="block">
-            <el-avatar :size="50"><img src="@/assets/images/err.jpg" alt=""></el-avatar>
+            <el-avatar :size="50"
+              ><img src="@/assets/images/err.jpg" alt=""
+            /></el-avatar>
           </div>
           <el-dropdown trigger="click">
             <span class="el-dropdown-link">
@@ -22,7 +28,6 @@
               <div class="tecl" @click="close">登出</div>
             </el-dropdown-menu>
           </el-dropdown>
-
         </div>
       </el-header>
       <el-container>
@@ -43,13 +48,29 @@
               :key="item.username"
               :index="item.path"
             >
-            <i :class="item.children[0].meta.icon"></i>
+              <i :class="item.children[0].meta.icon"></i>
               <span slot="title">{{ item.children[0].meta.title }}</span>
             </el-menu-item>
           </el-menu>
         </el-aside>
         <el-main>
-        <router-view />
+          <el-tabs
+            v-model="editableTabsValue"
+            type="card"
+            closable
+            @tab-click="tabCliclRouter"
+            @tab-remove="tabRemoveRouter"
+          >
+            <el-tab-pane
+              v-for="item in editableTabs"
+              :key="`${item.path}-${item.meta.tagNameRouter}-${item.meta.pageId}`"
+              :label="`${item.meta.tagNameRouter}`"
+              :name="`${item.path}-${item.meta.tagNameRouter}-${item.meta.pageId}`"
+            >
+              {{ item.meta.tagNameRouter }}
+            </el-tab-pane>
+          </el-tabs>
+          <router-view />
         </el-main>
       </el-container>
     </el-container>
@@ -68,7 +89,7 @@
 import { getItem, setItem, removeItem } from "../utils/token";
 export default {
   // 组件名称
-  name: "",
+  name: "home",
   // 组件参数 接收来自父组件的数据
   props: {
     path: {},
@@ -80,31 +101,113 @@ export default {
     return {
       dialogVisible: false,
       lieshis: false,
+      editableTabsValue: "",
+      editableTabs: [],
       allFrom: [],
-      routers:'',
+      routers: "",
       urls: "",
       utlsa: "",
-      arry:false,
+      arry: false,
       usespath: [],
     };
   },
   // 计算属性
   computed: {
     router() {
-      const routes = this.$router.options.routes.slice(4);
+      const routes = this.$router.options.routes.slice(5);
       return routes;
     },
   },
   // 侦听器
-  watch: {},
+  watch: {
+    // 监听路由变化
+    $route: {
+      handler: function (val, oldVal) {
+        // 添加tag信息
+        this.addRouteTags();
+      },
+      // 深度观察监听
+      deep: true,
+    },
+  },
   created() {
     this.utlsa = "/home";
     if (this.$route.path == getItem("url")) {
       this.utlsa = getItem("url") + "";
     }
   },
+  mounted() {
+    // 页面刷新后添加当前路由tabs信息
+    this.addRouteTags();
+  },
   // 组件方法
   methods: {
+    // 添加路由信息 -- 用于渲染tabs -- 同时添加详情带参数等路由界面信息
+    addRouteTags() {
+      const pageId = `${this.$route.query.id ? this.$route.query.id : ""}`;
+      this.editableTabsValue = `${this.$route.path}-${this.$route.meta.title}-${pageId}`;
+      // 重复的不添加 -- 匹配路由-名字-id  是否相同
+      if (
+        this.editableTabs.find(
+          (x) =>
+            `${x.path}-${x.meta.tagNameRouter}-${x.meta.pageId}` ===
+            `${this.$route.path}-${this.$route.meta.title}-${pageId}`
+        )
+      )
+        return;
+      // 添加tabs信息
+      this.editableTabs.push({
+        path: this.$route.path,
+        query: this.$route.query,
+        meta: {
+          tagNameRouter: this.$route.meta.title,
+          pageId: pageId,
+        },
+      });
+    },
+    // tabs标签页点击
+    tabCliclRouter(val) {
+      // 匹配正确的路由信息 -- 名字是路由多个唯一参数拼接而成 -- val.name此字段必须确保是唯一的
+      const pageRouter = this.editableTabs.find(
+        (x) => `${x.path}-${x.meta.tagNameRouter}-${x.meta.pageId}` === val.name
+      );
+      // 跳转tabs存储的对应路由信息，有参数携带参数
+      this.$router.push({ path: pageRouter.path, query: pageRouter.query });
+    },
+    // tabs标签页移除
+    tabRemoveRouter(val) {
+      // 删除到第一个时禁止
+      if (this.editableTabs.length === 1) return;
+      // 找到对应的要删除tabs数据
+      const routerFind = this.editableTabs.find(
+        (x) => `${x.path}-${x.meta.tagNameRouter}-${x.meta.pageId}` === val,
+      );
+      // 对要删除的进行去除 -- 找到对应的位置
+      const indexPath = this.editableTabs.findIndex(
+        (x) =>
+          `${x.path}-${x.meta.tagNameRouter}-${x.meta.pageId}` ===
+          `${routerFind.path}-${routerFind.meta.tagNameRouter}-${routerFind.meta.pageId}`
+      );
+      // 根据找到索引进行删除操作
+      this.editableTabs.splice(indexPath, 1);
+      // 如果删除的是当前高亮的进行特殊处理 -- 使其高亮到前一个上，并跳转到高亮区域的界面
+      if (
+        `${routerFind.path}-${routerFind.meta.tagNameRouter}-${routerFind.meta.pageId}` ===
+        val
+      ) {
+        // 改变高亮当前绑定值
+        this.editableTabsValue = `${
+          this.editableTabs[this.editableTabs.length - 1].path
+        }-${
+          this.editableTabs[this.editableTabs.length - 1].meta.tagNameRouter
+        }`;
+        // 跳转到当前高亮区域页面
+        this.$router.push({
+          path: this.editableTabs[this.editableTabs.length - 1].path,
+          query: this.editableTabs[this.editableTabs.length - 1].query,
+        });
+      }
+    },
     // 出现确认框
     close() {
       this.dialogVisible = true;
@@ -126,25 +229,23 @@ export default {
       this.lieshis = !this.lieshis;
     },
     // 项目地址跳转
-    project(){
-      const aTag = document.createElement('a')
-      aTag.href = "https://gitee.com/kuxiao-smile/node-nest"
-      aTag.target = '_blank'
-      aTag.click()
+    project() {
+      const aTag = document.createElement("a");
+      aTag.href = "https://gitee.com/kuxiao-smile/node-nest";
+      aTag.target = "_blank";
+      aTag.click();
     },
     // 全屏/退出全屏
-    aray(){
-      if(!this.arry){
-        document.documentElement.requestFullscreen()
-        this.arry=true;
-      }else{
-        document.exitFullscreen()
-        this.arry=false;
+    aray() {
+      if (!this.arry) {
+        document.documentElement.requestFullscreen();
+        this.arry = true;
+      } else {
+        document.exitFullscreen();
+        this.arry = false;
       }
-    }
+    },
   },
-  //操纵DOM元素写这里
-  mounted() {},
 };
 </script> 
 
@@ -167,7 +268,7 @@ export default {
   display: flex;
   align-items: center;
 }
-.el-icon-rank{
+.el-icon-rank {
   margin-right: 20px;
 }
 
@@ -212,10 +313,53 @@ export default {
 /deep/.el-submenu__icon-arrow {
   display: none !important;
 }
-.docmes{
+.docmes {
   display: flex;
   vertical-align: middle;
   display: inline-block;
 }
-
+::v-deep .el-tabs {
+  height: 33px;
+  border-bottom: 1px solid #e5e7ed;
+  padding-left: 12px;
+  .el-tabs__item {
+    color: #000;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 12px;
+    border: 1px solid #e5e7ed;
+    margin-right: 8px;
+  }
+  .el-tabs__item.is-active {
+    color: #00ab7a;
+    background-color: #adebd9;
+    opacity: 1;
+  }
+  .el-tabs__content {
+    display: none;
+  }
+  .el-tabs__item:first-child {
+    border-left: 1px solid #e5e7ed;
+  }
+  .el-tabs__nav {
+    border: 0px;
+  }
+  .el-tabs__nav-scroll {
+    background: #fff;
+  }
+  .el-tabs__nav-prev {
+    line-height: 30px;
+    .el-icon-arrow-left {
+      font-weight: 700;
+      color: #000;
+    }
+  }
+  .el-tabs__nav-next {
+    line-height: 30px;
+    .el-icon-arrow-right {
+      font-weight: 700;
+      color: #000;
+    }
+  }
+}
 </style>
