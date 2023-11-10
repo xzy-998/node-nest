@@ -1,4 +1,5 @@
 
+// 数据库表文件
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
@@ -10,7 +11,7 @@ export class shopName extends Document {
   name: string;
   
   // 用户名
-  @Prop()
+  @Prop() // 默认值
   username: string;
 
   // 手机号

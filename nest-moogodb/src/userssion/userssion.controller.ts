@@ -10,38 +10,43 @@ class userSssionID {
 }
 
 class userSssionDate {
-  @ApiProperty({ description:'',example:'id(required)' })
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  // 文档地址：https://docs.nestjs.cn/9/recipes?id=swagger
+  @ApiProperty({ description:'',example:'id(required)' , required:true})
   id:string
-  @ApiProperty({ description:'',example:'用户名(required)'})
+  @ApiProperty({ description:'',example:'用户名(required)', required:true})
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'用户名必填'})
   username:string;
-  @ApiProperty({ description:'',example:'身份标识(required) 0 游客 1 管理员'})
+  @ApiProperty({ description:'',example:'身份标识(required) 0 游客 1 管理员', required:true})
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'身份标识必填'})
   userSession: string
 }
 
 class userResponses {
-  @ApiProperty({ description:'',example:'id' })
+  @ApiProperty({ description:'',example:'id', required:false})
   id:string
-  @ApiProperty({ description:'',example:'用户名'})
-  @IsNotEmpty({message:'用户名必填'})
+  @ApiProperty({ description:'',example:'用户名', required:false})
   username:string;
-  @ApiProperty({ description:'',example:'身份标识 0 游客 1 管理员'})
-  @IsNotEmpty({message:'身份标识必填'})
+  @ApiProperty({ description:'',example:'身份标识 0 游客 1 管理员', required:false})
   userSession: string
-  @ApiProperty({ description:'',example:'操作人'})
+  @ApiProperty({ description:'',example:'操作人', required:false})
   anyname: string
-  @ApiProperty({ description:'',example:'创建时间'})
+  @ApiProperty({ description:'',example:'创建时间', required:false})
   startTime:number
-  @ApiProperty({ description:'',example:'修改时间'})
+  @ApiProperty({ description:'',example:'修改时间', required:false})
   lastTime:number
 }
 class userSssionQuery{
-  @ApiProperty({ description:'',example:'搜索' })
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  @ApiProperty({ description:'',example:'搜索', required:false })
   query: string
-  @ApiProperty({ description:'',example:'页数' })
+  @ApiProperty({ description:'',example:'页数', required:false })
   pagenum:number
-  @ApiProperty({ description:'',example:'条数' })
+  @ApiProperty({ description:'',example:'条数', required:false})
   pagesize:number
 }
 

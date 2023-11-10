@@ -78,7 +78,7 @@ import { UnifyResponseInterceptor } from './log/unify-response.interceptor';
     // ...
     // 应用全局过滤器
     {
-      provide: APP_FILTER,
+      provide: APP_FILTER,  
       useClass: UnifyExceptionFilter,
     },
     // 应用拦截器

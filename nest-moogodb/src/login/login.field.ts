@@ -1,3 +1,4 @@
+// 数据库表文件
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 export type CatDocument = Cat & Document;
@@ -5,10 +6,9 @@ export type CatDocument = Cat & Document;
 export class Cat extends Document {
   @Prop()
   name: string;
-  
-  // 限制必填字段
+
   // 用户名
-  @Prop()
+  @Prop() // 默认值
   username: string;
 
   // 密码

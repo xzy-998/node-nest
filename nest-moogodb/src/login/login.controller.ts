@@ -7,23 +7,27 @@ import * as bcrypt from 'bcryptjs';
 import * as JWT from 'jsonwebtoken'
 // 定义接口文档与数据验证
 class userCatDto{
-  @ApiProperty({ description:'',example:'账号(required)' })
-  // 使用管道进行
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  // 文档地址：https://docs.nestjs.cn/9/recipes?id=swagger
+  @ApiProperty({ description:'',example:'账号(required)', required:true })
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'账号必填'})
   username: string
-  @ApiProperty({ description:'',example:'密码(required)'})
+  @ApiProperty({ description:'',example:'密码(required)', required:true})
   @IsNotEmpty({message:'密码必填'})
   password: string
-  @ApiProperty({ description:'',example:'身份标识(required) 0 游客 1 管理员'})
+  @ApiProperty({ description:'',example:'身份标识(required) 0 游客 1 管理员', required:true})
   @IsNotEmpty({message:'身份标识必填'})
   userSession: string
 }
 class loginCatDto{
-  @ApiProperty({ description:'',example:'账号(required)' })
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  @ApiProperty({ description:'',example:'账号(required)' , required:true})
   // 使用管道进行
   @IsNotEmpty({message:'账号必填'})
   username: string
-  @ApiProperty({ description:'',example:'密码(required)'})
+  @ApiProperty({ description:'',example:'密码(required)', required:true})
   @IsNotEmpty({message:'密码必填'})
   password: string
   tokens: string

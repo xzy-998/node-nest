@@ -3,29 +3,41 @@ import { InjectModel } from '@nestjs/mongoose'
 import { IsNotEmpty } from 'class-validator'
 import { ApiBasicAuth,ApiOkResponse,ApiCreatedResponse, ApiTags, ApiOperation, ApiProperty  } from '@nestjs/swagger'
 import { phones,emails } from '../utils'
+// 请求参数文档
 class shopID{
   @ApiProperty({ description:'',example:'id(required)' })
   id:string
 }
+
+// 请求参数文档
 class shopCatDto{
-  @ApiProperty({ description:'',example:'id' })
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  // 文档地址：https://docs.nestjs.cn/9/recipes?id=swagger
+  @ApiProperty({ description:'',example:'id' , required:true })
   id:string
-  @ApiProperty({ description:'',example:'商户名(required)' })
+  @ApiProperty({ description:'',example:'商户名(required)' , required:true })
   // 使用管道进行
   @IsNotEmpty({message:'用户名必填'})
   username: string
-  @ApiProperty({ description:'',example:'手机号(required)'})
+  @ApiProperty({ description:'',example:'手机号(required)', required:true })
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'手机号必填'})
   phone: string
-  @ApiProperty({ description:'',example:'邮箱(required)'})
+  @ApiProperty({ description:'',example:'邮箱(required)', required:true })
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'邮箱必填'})
   mailbox: string
-  @ApiProperty({ description:'',example:'商品名称(required)'})
+  @ApiProperty({ description:'',example:'商品名称(required)', required:true})
+  // 使用管道进行验证
+  // 文档地址：https://docs.nestjs.cn/9/techniques?id=%e9%aa%8c%e8%af%81
   @IsNotEmpty({message:'商品名称必填'})
   shopName: string
-  @ApiProperty({ description:'',example:'商品描述'})
+  @ApiProperty({ description:'',example:'商品描述', required:false})
   textHtml: string
 }
+// 返回参数文档
 class shopResponses{
   @ApiProperty({ description:'',example:'id' })
   id:string
@@ -46,15 +58,15 @@ class shopResponses{
   @ApiProperty({ description:'',example:'修改时间'})
   lastTime:number
 }
+// 请求参数文档
 class shopQuery{
-  @ApiProperty({ description:'',example:'搜索(根据用户名搜索)' })
+  // 接口文档展示信息 description 示例值  example 字段描述  required：true 则展示为必填
+  @ApiProperty({ description:'',example:'搜索(根据用户名搜索)', required:false})
   query: string
-  @ApiProperty({ description:'',example:'页数' })
+  @ApiProperty({ description:'',example:'页数', required:false})
   pagenum:number
-  @ApiProperty({ description:'',example:'条数' })
+  @ApiProperty({ description:'',example:'条数', required:false})
   pagesize:number
-  @ApiProperty({ description:'',example:'总条数' })
-  total:number
 }
 @ApiTags('信息总览')
 @Controller('shop')
