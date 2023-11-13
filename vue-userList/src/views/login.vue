@@ -138,54 +138,52 @@ export default {
       this.ople = false;
     },
     async signBtn() {
-      this.$router.push("/home");
-      // if(this.signTX === '去登录'){
-      //     this.addTx = '注册'
-      //     this.signTX = '登录'
-      //     this.displayNone = false
-      //   }else{
-      //   this.$refs.ruleForm.validate( (val) => {
-      //   if (!val) {
-      //     return this.$messages.error('请确保字段正确以及完整性')
-      //   }});
-      //   try {
-      //     this.loading = true
-      //     const { data } = await login(this.ruleForm)
-      //     if (data.status == '200'){
-      //       setItem('token',data.token)
-      //       this.$router.push('/home')
-      //       this.$message.success(data.message)
-      //     }
-      //     this.loading = false
-      //   } catch (error) {
+      if(this.signTX === '去登录'){
+          this.addTx = '注册'
+          this.signTX = '登录'
+          this.displayNone = false
+        }else{
+        this.$refs.ruleForm.validate( (val) => {
+        if (!val) {
+          return this.$messages.error('请确保字段正确以及完整性')
+        }});
+        try {
+          this.loading = true
+          const { data } = await login(this.ruleForm)
+          if (data.status == '200'){
+            setItem('token',data.token)
+            this.$router.push('/home')
+            this.$message.success(data.message)
+          }
+          this.loading = false
+        } catch (error) {
 
-      //   }
+        }
 
-      //   }
+        }
     },
     async addBtn() {
-      this.$router.push("/home");
-      // if (this.addTx === "注册") {
-      //   this.$refs.ruleForm.resetFields();
-      //   this.addTx = "确定";
-      //   this.signTX = "去登录";
-      //   this.displayNone = true;
-      // } else {
-      //   this.$refs.ruleForm.validate((val) => {
-      //     if (!val) {
-      //       return this.$messages.error("请确保字段正确以及完整性");
-      //     }
-      //   });
-      //   try {
-      //     this.loading = true;
-      //     const { data } = await user(this.ruleForm);
-      //     if (data.status == "200") {
-      //       this.$refs.ruleForm.resetFields();
-      //       this.$message.success(data.message);
-      //     }
-      //     this.loading = false;
-      //   } catch (error) {}
-      // }
+      if (this.addTx === "注册") {
+        this.$refs.ruleForm.resetFields();
+        this.addTx = "确定";
+        this.signTX = "去登录";
+        this.displayNone = true;
+      } else {
+        this.$refs.ruleForm.validate((val) => {
+          if (!val) {
+            return this.$messages.error("请确保字段正确以及完整性");
+          }
+        });
+        try {
+          this.loading = true;
+          const { data } = await user(this.ruleForm);
+          if (data.status == "200") {
+            this.$refs.ruleForm.resetFields();
+            this.$message.success(data.message);
+          }
+          this.loading = false;
+        } catch (error) {}
+      }
     },
   },
   //操纵DOM元素写这里

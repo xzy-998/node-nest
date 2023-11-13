@@ -3,7 +3,7 @@ import { getItem, removeItem } from '@/utils/token'
 import { Message } from 'element-ui'
 import router from '@/router'
 const request = axios.create({
-  baseURL: "/api",
+  baseURL: "http://127.0.0.1:8089/api",
 })
 
 

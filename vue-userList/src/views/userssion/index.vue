@@ -107,14 +107,14 @@ export default {
 
   methods: {
     async queryList() {
-      // try {
-      //   this.loading = true;
-      //   const { data } = await anyUserssion(this.page);
-      //   if (data.status == "200") {
-      //     this.tableData = data.data;
-      //     this.total = data.total;
-      //   }
-      // } catch (error) {}
+      try {
+        this.loading = true;
+        const { data } = await anyUserssion(this.page);
+        if (data.status == "200") {
+          this.tableData = data.data;
+          this.total = data.total;
+        }
+      } catch (error) {}
       this.loading = false;
     },
     // 每页条数

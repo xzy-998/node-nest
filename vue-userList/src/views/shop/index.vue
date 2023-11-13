@@ -93,16 +93,16 @@ export default {
   
   methods: {
    async queryList(){
-      // try {
-      //   this.loading = true
-      //   const {data} = await shopList(this.page)
-      //   if (data.status == '200'){
-      //       this.tableData = data.data
-      //       this.total = data.total
-      //     }
+      try {
+        this.loading = true
+        const {data} = await shopList(this.page)
+        if (data.status == '200'){
+            this.tableData = data.data
+            this.total = data.total
+          }
           
-      // } catch (error) {
-      // }
+      } catch (error) {
+      }
       this.loading = false
     },
         // 每页条数
