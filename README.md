@@ -20,8 +20,8 @@
 
 #### 使用说明
 
-1.  nets-moogodb 为node服务
-2.  nets-moogodb 启动命令 npm run start:dev
+1.  nest-moogodb 为node服务
+2.  nest-moogodb 启动命令 npm run start:dev
 
 
 #### 参与贡献
