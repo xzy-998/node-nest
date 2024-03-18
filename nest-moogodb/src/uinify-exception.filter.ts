@@ -43,6 +43,6 @@ export default class UnifyExceptionFilter implements ExceptionFilter {
       stack: exception.stack,
     });
     
-    response.status(status >= 500 ? status : 201).json(response);
+    response.status(status >= 500 ? status : 201)
   }
 }
