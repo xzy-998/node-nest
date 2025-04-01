@@ -12,10 +12,11 @@ import { join } from 'path';
 
 import { ApiTags, ApiQuery, ApiBody, ApiConsumes, ApiOperation, ApiCreatedResponse } from '@nestjs/swagger';
 import { file } from './file.outside';
+import { ensureDirectoryExists } from '../utils';
+import { url } from 'inspector';
 
 // 解析文件扩展名
 const mime = require('mime-types');
-
 @Controller('file')
 export class FileController {
   constructor(
@@ -46,23 +47,40 @@ export class FileController {
 
   @UseInterceptors(FileInterceptor('file'))
   async uploadFile(@UploadedFile() file, @Req() req: Request, @Body() body) {
-    console.log(file.mimetype);
     
+    // 尝试解码文件名
+    let originalName = '';
+
+    // 判断文件名编码是否是 ISO-8859-1，如果是则解码为 UTF-8
+    const originalNameBuffer = Buffer.from(file.originalname, 'latin1');
+    if (originalNameBuffer.toString('latin1') != file.originalname) {
+      originalName = file.originalname;
+    } else {
+      originalName = Buffer.from(file.originalname, 'latin1').toString('utf8'); // 使 ISO-8859-1 编码 - 变为 utf-8 编码
+    }
     // 设置文件的唯一文件名
     const uniqueSuffix = `${nuid.next()}.${file.mimetype.split('/')[1]}`;
+
+    // 确保 uploads 目录存在 - 如果不存在则自动创建
+    const uploadDir = './uploads';
+    ensureDirectoryExists(uploadDir);
+
+    // uploads 文件夹不会上传到 git 仓库中
     const filePath = './uploads/' + uniqueSuffix;
-    // 存储文件
+
+    // 存储文件 `query` 是 `Express` 中的一个对象，用于存储请求的查询参数。
+    // 例如，如果请求的 URL 是 `/users?name=John&age=30`，那么 `query` 对象将包含 `name` 和 `age` 属性，分别对应 `John` 和 `30`。
     fs.writeFileSync(filePath, file.buffer);
 
     const params = {
       id_data: body.id_data ? body.id_data : null,
       fileName: uniqueSuffix,
-      fileOriginalName: file.originalname
+      fileOriginalName: originalName || file.originalname,
+      url:`${req.protocol}://${req.get('host')}/file/blobFile?fileName=${uniqueSuffix}`
     }
-
     // create 插入一条数据，直接将接收到的body参数插入
     const data = await this.fileModel.create(params)
-    return { code: 200, data: data, message: "上传成功" } 
+    return { code: 200, data: data, message: "上传成功" }
 
   }
 
@@ -90,7 +108,7 @@ export class FileController {
       stream.pipe(res);
     } else {
       res.send({
-        status: 201,
+        status: 200,
         data: [],
         message: '不存在该文件！'
       })

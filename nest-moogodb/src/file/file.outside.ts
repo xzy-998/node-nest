@@ -20,9 +20,12 @@ export class file extends Document {
 
   @Prop({default: ''}) // 上传文件名 默认 ''
   fileOriginalName: string;
+
+  @Prop({default: ''}) // 上传文件名 默认 ''
+  url: string;
   
   // default 如果不传则添加默认值
-  @Prop({default: dateFormat('data')}) // 创建时间 默认当前时间
+  @Prop({default: dateFormat}) // 创建时间 默认当前时间
   date: string;
 }
 

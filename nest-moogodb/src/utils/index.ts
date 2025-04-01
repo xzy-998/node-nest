@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+
 // 处理时间
 export const dateFormat = (type) => {
   const dt = new Date()
@@ -34,5 +36,12 @@ export class GlobalParamsService {
 
   getParam(key: string) {
     return this.globalParams[key];
+  }
+}
+
+// 用于检查并创建目录
+export const ensureDirectoryExists = (dirPath) => {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
   }
 }
