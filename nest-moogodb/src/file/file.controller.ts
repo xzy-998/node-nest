@@ -1,7 +1,7 @@
-import { Controller, UseInterceptors, UploadedFile, Get, Post, Res, Req, Body, Query } from '@nestjs/common';
+import { Controller, UseInterceptors, UploadedFile, UploadedFiles, Get, Post, Res, Req, Body, Query } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 // 文件上传  https://docs.nestjs.cn/9/techniques?id=%e6%96%87%e4%bb%b6%e4%b8%8a%e4%bc%a0
-import { FileInterceptor } from '@nestjs/platform-express'
+import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express'
 import { Express, Response, Request } from 'express'
 // 生成唯一标识符
 import * as nuid from 'nuid';
@@ -47,7 +47,8 @@ export class FileController {
 
   @UseInterceptors(FileInterceptor('file'))
   async uploadFile(@UploadedFile() file, @Req() req: Request, @Body() body) {
-    
+    console.log(file, 'filefilefilefilefile');
+
     // 尝试解码文件名
     let originalName = '';
 
@@ -76,7 +77,7 @@ export class FileController {
       id_data: body.id_data ? body.id_data : null,
       fileName: uniqueSuffix,
       fileOriginalName: originalName || file.originalname,
-      url:`${req.protocol}://${req.get('host')}/file/blobFile?fileName=${uniqueSuffix}`
+      url: `${req.protocol}://${req.get('host')}/file/blobFile?fileName=${uniqueSuffix}`
     }
     // create 插入一条数据，直接将接收到的body参数插入
     const data = await this.fileModel.create(params)
@@ -84,17 +85,83 @@ export class FileController {
 
   }
 
+  @Post('uploads')
+  @ApiTags('公共文件服务')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    description: '上传多个文件',
+    type: 'multipart/form-data',
+    schema: {
+      type: 'object',
+      properties: {
+        files: {
+          type: 'array',
+          items: {
+            type: 'string',
+            format: 'binary',
+          },
+        },
+      },
+    },
+  })
+  
+  @UseInterceptors(FilesInterceptor('files')) // 修改为FilesInterceptor并指定字段名
+  async uploadFiles(@UploadedFiles() files, @Req() req: Request, @Body() body) {
+    console.log(files, '上传的文件列表');
+
+    const uploadResults = [];
+
+    // 遍历所有上传的文件
+    for (const file of files) {
+      // 文件名解码逻辑保持不变
+      let originalName = '';
+      const originalNameBuffer = Buffer.from(file.originalname, 'latin1');
+      if (originalNameBuffer.toString('latin1') != file.originalname) {
+        originalName = file.originalname;
+      } else {
+        originalName = Buffer.from(file.originalname, 'latin1').toString('utf8');
+      }
+
+      const uniqueSuffix = `${nuid.next()}.${file.mimetype.split('/')[1]}`;
+      const uploadDir = './uploads';
+      ensureDirectoryExists(uploadDir);
+      const filePath = './uploads/' + uniqueSuffix;
+
+      fs.writeFileSync(filePath, file.buffer);
+
+      const params = {
+        id_data: body.id_data ? body.id_data : null,
+        fileName: uniqueSuffix,
+        fileOriginalName: originalName || file.originalname,
+        url: `${req.protocol}://${req.get('host')}/file/blobFile?fileName=${uniqueSuffix}`
+      };
+
+      const data = await this.fileModel.create(params);
+      uploadResults.push(data);
+    }
+
+    return {
+      code: 200,
+      data: uploadResults,
+      message: `成功上传${uploadResults.length}个文件`
+    };
+  }
+
   // 返回文件
   @Get('blobFile') // 请求路径 /file/blobFile
   // Swagger标签
   @ApiTags('公共文件服务')
-  @ApiQuery({ name: 'file' })
+  @ApiQuery({ name: 'fileName' })
   async getFile(@Res() res: Response, @Query() query) {
     // 获取文件真实文件名
+    console.log(query.fileName);
+    
     const data = await this.fileModel.find({ fileName: query.fileName })
-    if (data && data.length) {
+    // if (true) {
       // 获取文件位置
       const filePath = join(process.cwd(), `uploads/${query.fileName}`);
+      console.log(filePath);
+      
       // 创建可读流
       const stream = createReadStream(filePath);
       // 解析文件类型
@@ -106,12 +173,6 @@ export class FileController {
       res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(`${data[0].fileOriginalName}`)}"`);
       // 将读取的结果以管道pipe流的方式返回
       stream.pipe(res);
-    } else {
-      res.send({
-        status: 200,
-        data: [],
-        message: '不存在该文件！'
-      })
-    }
+    // } 
   }
 }
