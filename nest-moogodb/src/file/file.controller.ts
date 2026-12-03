@@ -47,8 +47,6 @@ export class FileController {
 
   @UseInterceptors(FileInterceptor('file'))
   async uploadFile(@UploadedFile() file, @Req() req: Request, @Body() body) {
-    console.log(file, 'filefilefilefilefile');
-
     // 尝试解码文件名
     let originalName = '';
 
@@ -107,8 +105,6 @@ export class FileController {
   
   @UseInterceptors(FilesInterceptor('files')) // 修改为FilesInterceptor并指定字段名
   async uploadFiles(@UploadedFiles() files, @Req() req: Request, @Body() body) {
-    console.log(files, '上传的文件列表');
-
     const uploadResults = [];
 
     // 遍历所有上传的文件
@@ -154,14 +150,10 @@ export class FileController {
   @ApiQuery({ name: 'fileName' })
   async getFile(@Res() res: Response, @Query() query) {
     // 获取文件真实文件名
-    console.log(query.fileName);
-    
     const data = await this.fileModel.find({ fileName: query.fileName })
-    // if (true) {
+    if (data && data.length) {
       // 获取文件位置
       const filePath = join(process.cwd(), `uploads/${query.fileName}`);
-      console.log(filePath);
-      
       // 创建可读流
       const stream = createReadStream(filePath);
       // 解析文件类型
@@ -173,6 +165,12 @@ export class FileController {
       res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(`${data[0].fileOriginalName}`)}"`);
       // 将读取的结果以管道pipe流的方式返回
       stream.pipe(res);
-    // } 
+    } else {
+      res.send({
+        status: 200,
+        data: [],
+        message: '不存在该文件！'
+      })
+    }
   }
 }
